@@ -1,0 +1,48 @@
+ import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  // Directly open application
+  await page.goto('https://dev.onehermes.net/expert/dynamic-form/inHomeCare');
+  await page.locator('button').filter({ hasText: '2' }).click();
+  await page.getByText('ajith').first().click();
+  await page.getByRole('tab', { name: 'Address', exact: true }).click();
+  await page.locator('.p-element.primary_btn > app-icon > span > svg').first().click();
+  await page.getByRole('textbox', { name: 'Address 1 *' }).click();
+  await page.getByRole('textbox', { name: 'Address 1 *' }).fill('23');
+  await page.getByRole('textbox', { name: 'Address 2' }).click();
+  await page.getByRole('textbox', { name: 'Address 2' }).fill('northstreet');
+  await page.getByRole('textbox', { name: 'City *' }).click();
+  await page.getByRole('textbox', { name: 'City *' }).fill('chickako');
+  await page.locator('label').filter({ hasText: 'State' }).locator('..').locator('.p-dropdown').click();
+  await page.waitForSelector('.p-dropdown-panel', { state: 'visible' });
+  await page.locator('.p-dropdown-panel:visible .p-dropdown-item').getByText('Alabama', { exact: true }).click();
+  await page.getByRole('textbox', { name: 'Zip *' }).click();
+  await page.getByRole('textbox', { name: 'Zip *' }).fill('2345432');
+  await page.locator('label').filter({ hasText: 'Start Address Type' }).locator('..').locator('.p-dropdown').click();
+  await page.waitForSelector('.p-dropdown-panel', { state: 'visible' });
+  await page.locator('.p-dropdown-panel:visible .p-dropdown-item').getByText('Assisted Living Facility', { exact: true }).click();
+  await page.locator('label').filter({ hasText: 'End Address Type' }).locator('..').locator('.p-dropdown').click();
+  await page.waitForSelector('.p-dropdown-panel', { state: 'visible' });  
+  await page.locator('.p-dropdown-panel:visible .p-dropdown-item').getByText('Comprehensive Outpatient Rehab Facility', { exact: true }).click();
+  await page.getByText('Save', { exact: true }).click();
+  await page.getByText('Update').click();
+  await page.getByText('Other EV Address').click();
+  await page.waitForTimeout(500);
+  await page.locator('.p-element.primary_btn > app-icon > span > svg').first().click();
+  await page.getByRole('textbox', { name: 'Address 1 *' }).click();
+  await page.getByRole('textbox', { name: 'Address 1 *' }).fill('13');
+  await page.getByRole('textbox', { name: 'Address 2' }).click();
+  await page.getByRole('textbox', { name: 'Address 2' }).fill('southstreet');
+  await page.getByRole('textbox', { name: 'City *' }).click();
+  await page.getByRole('textbox', { name: 'City *' }).fill('chikako');
+  await page.locator('label').filter({ hasText: 'State' }).locator('..').locator('.p-dropdown').click();
+  await page.waitForSelector('.p-dropdown-panel', { state: 'visible' });
+  await page.locator('.p-dropdown-panel:visible .p-dropdown-item').getByText('Alaska', { exact: true }).click();
+  await page.getByRole('textbox', { name: 'Zip *' }).click();
+  await page.getByRole('textbox', { name: 'Zip *' }).fill('67890');
+   await page.getByRole('textbox', { name: 'End Address Type' }).click();
+  await page.getByRole('textbox', { name: 'End Address Type' }).fill('house');
+  await page.waitForTimeout(500);
+  await page.getByText('Save', { exact: true }).click();
+  await page.getByText('Update').click();
+});
